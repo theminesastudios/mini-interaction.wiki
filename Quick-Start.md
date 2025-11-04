@@ -1,4 +1,4 @@
-### 1. Install
+### Install
 
 ```sh
 npm install mini-interaction discord-interactions
@@ -6,7 +6,7 @@ npm install mini-interaction discord-interactions
 
 > `discord-interactions` is already listed as a dependency, but installing it yourself ensures Node 18+ projects have the native bindings ready.
 
-### 2.1 Define Commands
+### Define Commands
 
 Add command modules under `src/commands`. Each file should export a command definition with a `data` payload (the slash-command JSON) and a `handler` that either returns a Discord-compatible response or uses the helper methods on the provided interaction to send one.
 
@@ -49,7 +49,7 @@ const ping: MiniInteractionCommand = {
 export default ping;
 ```
 
-### 2.2 Define Components
+### Define Components
 
 Add command modules under `src/components`. Each file should export a `customId` and a `handler` that response to component interactions.
 
