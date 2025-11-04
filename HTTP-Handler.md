@@ -1,4 +1,4 @@
-For a **Vercel project**, create `src/api/interactions.ts` (or `/api/interactions.ts` in Next.js) and expose the handler returned by `createVercelHandler()` or `createFetchHandler()`.
+For a **Vercel project**, create `api/interactions.ts` and expose the handler returned by `createVercelHandler()` or `createFetchHandler()`.
 
 ```ts
 // api/interactions.ts
