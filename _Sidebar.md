@@ -1,3 +1,0 @@
-# Mini Interaction Database
-
-*Soon.*
