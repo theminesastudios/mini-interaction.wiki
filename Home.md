@@ -1,7 +1,7 @@
 # Mini Interaction
 
 > [!TIP]
-> We recommend you to use TypeScript. For template, use our this repository: [Assistant](https://github.com/minesa-org/assistant)
+> We recommend you to use TypeScript. For template, use our this repository: [Mini App](https://github.com/minesa-org/assistant)
 
 `mini-interaction` is a lightweight toolkit that helps you ship Discord HTTP interaction handlers with almost zero setup. It takes care of:
 
