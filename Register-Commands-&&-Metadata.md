@@ -1,28 +1,45 @@
-Run the registration scripts when you deploy (manually or via a CI step). You can call `registerCommands` without arguments if you want to preload the commands directory automatically.
+# Registering
+
+Registering split into three pieces; commands, components and linked roles. You do need to create an instance for app. 
 
 ```ts
-// scripts/register.ts
-import { MiniInteraction,
-	// RoleConnectionMetadataTypes
- } from "mini-interaction";
+import { MiniInteraction } from "@minesa-org/mini-interaction";
 
-const mini = new MiniInteraction({
+export const mini = new MiniInteraction({
 	applicationId: process.env.DISCORD_APPLICATION_ID!,
 	publicKey: process.env.DISCORD_APP_PUBLIC_KEY!,
 });
+```
 
-await mini.registerCommands(process.env.DISCORD_BOT_TOKEN!);
+## Registering Linked Role Connection Metadata
 
-/* Still at work
+Registering linked roles also possible with mini-interaction. It is so easy to integration either!
+
+```ts
+/* 
+*  @file api/interactions.ts
+*/
 await mini.registerMetadata(process.env.DISCORD_BOT_TOKEN!, [
 	{
-		key: "coins",
-		name: "Coins",
-		description: "Number of coins collected",
-		type: RoleConnectionMetadataTypes.IntegerGreaterThanOrEqual,
+		key: "is_mini",
+		name: "Mini Member?",
+		description: "Is the member a mini user?",
+		type: RoleConnectionMetadataTypes.BooleanEqual,
 	},
 ]);
+```
+
+---
+
+## Registering App Commands
+
+Run the registration scripts when you deploy (manually or via a CI step). You can call `registerCommands` without arguments if you want to preload the commands directory automatically.
+
+```ts
+/* 
+*  @file scripts/register.ts
 */
+await mini.registerCommands(process.env.DISCORD_BOT_TOKEN!);
 
 console.log("Registration complete!");
 ```
