@@ -1,10 +1,10 @@
 # Install
 
 ```sh
-npm install mini-interaction discord-interactions
+npm install mini-interaction dotenv
 ```
 
-> `discord-interactions` is already listed as a dependency, but installing it yourself ensures Node 18+ projects have the native bindings ready.
+> `dotenv` is recommended to keep your secrets.
 
 # Define Commands
 
