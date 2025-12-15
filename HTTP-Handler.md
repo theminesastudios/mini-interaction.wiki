@@ -1,17 +1,15 @@
-For a **Vercel project**, create `api/interactions.ts` and expose the handler returned by `createVercelHandler()` or `createFetchHandler()`.
+For a **Vercel project**, create `api/interactions.ts` and expose the handler returned by `createNodeHandler()` or `createFetchHandler()`.
 
 ```ts
 // api/interactions.ts
-import { MiniInteraction } from "mini-interaction";
+import { MiniInteraction } from "@minesa-org/mini-interaction";
 
-const mini = new MiniInteraction({
+export const mini = new MiniInteraction({
 	applicationId: process.env.DISCORD_APPLICATION_ID!,
 	publicKey: process.env.DISCORD_APP_PUBLIC_KEY!,
-	// Optional: set a custom commands directory
-	// commandsDirectory: "src/commands",
 });
 
-export default mini.createVercelHandler();
+export default mini.createNodeHandler(); // For Vercel
 ```
 
 That is enough for Discord to ping your endpoint and dispatch incoming commands to the right handler.
